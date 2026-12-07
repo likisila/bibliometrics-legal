@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>授權完成 Authorization – Bibliometrics</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>Bibliometrics 授權回呼</h1>
+<div id="out"><p>處理中… Processing…</p></div>
+<p class="meta">請將下方授權碼貼回 Bibliometrics 工具，以交換存取權杖。授權碼約 1 小時內有效，且只能使用一次。<br>
+Paste the code below into the Bibliometrics tool to exchange it for an access token. The code is valid for about 1 hour and can be used once.</p>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var out = document.getElementById('out');
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var code = p.get('code');
+  if (code) {
+    code = code.replace(/#_$/, '');
+    out.innerHTML = '<p>✅ 授權成功 Authorized</p><p>授權碼 Code：</p><p><code id="c">' + esc(code) + '</code></p><button id="b">複製 Copy</button>';
+    document.getElementById('b').onclick = function(){ navigator.clipboard.writeText(code).then(function(){ document.getElementById('b').textContent='已複製 Copied'; }); };
+  } else if (p.get('error')) {
+    out.innerHTML = '<p>⚠️ 授權未完成 Authorization failed：' + esc(p.get('error_description') || p.get('error')) + '</p>';
+  } else {
+    out.innerHTML = '<p>這是 Bibliometrics 的 OAuth 重新導向頁面。This is the OAuth redirect page for Bibliometrics.</p>';
+  }
+})();
+</script>
+</body></html>
